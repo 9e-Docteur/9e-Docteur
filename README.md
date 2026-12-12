@@ -75,7 +75,13 @@ public class NineDocteur {
   <img src="https://streak-stats.demolab.com?user=9e-Docteur&theme=tokyonight&hide_border=true&background=0d1117&ring=ff7a18&fire=ff7a18&currStreakLabel=ff7a18" alt="GitHub streak" />
 </p>
 
-### 🐍 Contributions
+---
+
+## 🎮 Contribution activity
+
+<p align="center">
+  <img width="100%" alt="3D contribution graph" src="https://raw.githubusercontent.com/9e-Docteur/9e-Docteur/output/profile-3d.svg" />
+</p>
 
 <p align="center">
   <picture>
@@ -85,6 +91,22 @@ public class NineDocteur {
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/9e-Docteur/9e-Docteur/output/pacman-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/9e-Docteur/9e-Docteur/output/pacman-contribution-graph.svg" />
+    <img alt="Pac-Man contribution graph" src="https://raw.githubusercontent.com/9e-Docteur/9e-Docteur/output/pacman-contribution-graph-dark.svg" />
+  </picture>
+</p>
+
+<!-- Metrics : visible dès que le secret METRICS_TOKEN est ajouté au dépôt (Settings › Secrets › Actions)
+## 📈 Coding habits
+
+<p align="center">
+  <img alt="Coding habits and achievements" src="https://raw.githubusercontent.com/9e-Docteur/9e-Docteur/output/metrics.svg" />
+</p>
+
+-->
 ---
 
 ## 🤝 Let's connect
