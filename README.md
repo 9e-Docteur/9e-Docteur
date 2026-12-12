@@ -99,14 +99,6 @@ public class NineDocteur {
   </picture>
 </p>
 
-<!-- Metrics : visible dès que le secret METRICS_TOKEN est ajouté au dépôt (Settings › Secrets › Actions)
-## 📈 Coding habits
-
-<p align="center">
-  <img alt="Coding habits and achievements" src="https://raw.githubusercontent.com/9e-Docteur/9e-Docteur/output/metrics.svg" />
-</p>
-
--->
 ---
 
 ## 🤝 Let's connect

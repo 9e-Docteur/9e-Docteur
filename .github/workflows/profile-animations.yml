@@ -2,8 +2,6 @@
 #   · snake-{light,dark}.svg                  serpent qui mange le graphe des contributions (Platane/snk)
 #   · pacman-contribution-graph{,-dark}.svg   Pac-Man sur le même graphe (abozanona/pacman-contribution-graph)
 #   · profile-3d.svg                          contributions en 3D, clair / sombre selon le thème (yoshi389111)
-#   · metrics.svg                             calendrier isométrique, habitudes, succès (lowlighter/metrics)
-#                                             seulement si le secret METRICS_TOKEN existe
 # Contributions privées comptées si « Include private contributions on my profile » est activé.
 name: Profile animations
 
@@ -25,10 +23,12 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      HAS_METRICS_TOKEN: ${{ secrets.METRICS_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
+
+      # Créé avant le serpent : son conteneur Docker le créerait au nom de root et Pac-Man ne pourrait plus y écrire.
+      - name: Output folder
+        run: mkdir -p dist
 
       - name: Contribution snake
         uses: Platane/snk@v3
@@ -51,34 +51,9 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: .github/profile/3d-contrib.json
 
-      - name: Metrics
-        if: env.HAS_METRICS_TOKEN == 'true'
-        continue-on-error: true
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: ${{ github.repository_owner }}
-          filename: metrics.svg
-          output_action: none
-          template: classic
-          base: header
-          config_timezone: Europe/Brussels
-          repositories_affiliations: owner, collaborator, organization_member
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          plugin_habits: yes
-          plugin_habits_charts: yes
-          plugin_habits_days: 30
-          plugin_habits_facts: yes
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: B
-
       - name: Collect files
         run: |
-          mkdir -p dist
           cp profile-3d-contrib/profile-3d.svg dist/
-          if [ -f /metrics_renders/metrics.svg ]; then cp /metrics_renders/metrics.svg dist/; fi
           ls -la dist
 
       - name: Publish to the output branch
